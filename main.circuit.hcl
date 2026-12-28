@@ -134,7 +134,7 @@ module "traefik" {
 }
 
 module "bind" {
-  source = "github.com/conn3xorg/circuit-bind?ref=v0.2.0"
+  source = "github.com/conn3xorg/circuit-bind?ref=v0.2.4"
   count  = var.network ? 1 : 0
 
   hosts                = var.hosts
@@ -397,7 +397,7 @@ module "mariadb" {
 }
 
 module "postgres" {
-  source = "github.com/conn3xorg/circuit-postgres?ref=v0.3.0"
+  source = "github.com/conn3xorg/circuit-postgres?ref=v0.6.2"
   count  = var.databases || var.security ? 1 : 0
 
   hosts                = var.hosts
