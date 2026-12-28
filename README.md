@@ -252,7 +252,7 @@ Each member circuit's README says what it does in detail, and what it leaves alo
 
 ## Requirements
 
-Requires Conn3x v0.28.0 or later and systemd on the host, with outbound HTTPS to GitHub, the container registries and the distribution's own mirrors. The default stack runs on Debian 13, Ubuntu 24.04, Fedora 45 and Rocky Linux 10. GitLab has no Fedora packages, so `code` leaves Fedora out. The default stack ran with about 750 MB to spare on a 2 GB host; each category adds what its app needs, which its circuit's README gives.
+Requires Conn3x v0.39.0 or later and systemd on the host, with outbound HTTPS to GitHub, the container registries and the distribution's own mirrors. The default stack runs on Debian 13, Ubuntu 24.04, Fedora 45 and Rocky Linux 10. GitLab has no Fedora packages, so `code` leaves Fedora out. The default stack ran with about 750 MB to spare on a 2 GB host; each category adds what its app needs, which its circuit's README gives.
 
 ## Tested on
 

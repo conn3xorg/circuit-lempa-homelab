@@ -108,7 +108,7 @@ locals {
 # systemd services, and each member installs it for itself; this makes it
 # part of the stack even with every app off.
 module "podman" {
-  source = "github.com/conn3xorg/circuit-podman?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-podman?ref=v0.2.4"
 
   hosts                = var.hosts
   ssh_user             = var.ssh_user
@@ -120,7 +120,7 @@ module "podman" {
 
 # Network management.
 module "traefik" {
-  source = "github.com/conn3xorg/circuit-traefik?ref=v0.2.1"
+  source = "github.com/conn3xorg/circuit-traefik?ref=v0.2.3"
   count  = var.network ? 1 : 0
 
   hosts                = var.hosts
@@ -173,7 +173,7 @@ circuit "lempa" {
 
 # App and server management.
 module "homepage" {
-  source = "github.com/conn3xorg/circuit-homepage?ref=v0.1.0"
+  source = "github.com/conn3xorg/circuit-homepage?ref=v0.2.0"
   count  = var.dashboard ? 1 : 0
 
   hosts                = var.hosts
@@ -205,7 +205,7 @@ module "uptimekuma" {
 }
 
 module "prometheus" {
-  source = "github.com/conn3xorg/circuit-prometheus?ref=v0.1.2"
+  source = "github.com/conn3xorg/circuit-prometheus?ref=v0.3.0"
   count  = var.monitoring ? 1 : 0
 
   hosts                = var.hosts
@@ -219,7 +219,7 @@ module "prometheus" {
 }
 
 module "grafana" {
-  source = "github.com/conn3xorg/circuit-grafana?ref=v0.2.2"
+  source = "github.com/conn3xorg/circuit-grafana?ref=v0.3.3"
   count  = var.monitoring ? 1 : 0
 
   hosts                = var.hosts
@@ -259,7 +259,7 @@ module "homeassistant" {
 
 # AI.
 module "ollama" {
-  source = "github.com/conn3xorg/circuit-ollama?ref=v0.1.3"
+  source = "github.com/conn3xorg/circuit-ollama?ref=v0.1.4"
   count  = var.ai ? 1 : 0
 
   hosts                = var.hosts
@@ -273,7 +273,7 @@ module "ollama" {
 }
 
 module "openwebui" {
-  source = "github.com/conn3xorg/circuit-openwebui?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-openwebui?ref=v0.1.2"
   count  = var.ai ? 1 : 0
 
   hosts                = var.hosts
@@ -290,7 +290,7 @@ module "openwebui" {
 
 # Automation.
 module "kestra" {
-  source = "github.com/conn3xorg/circuit-kestra?ref=v0.1.0"
+  source = "github.com/conn3xorg/circuit-kestra?ref=v0.2.0"
   count  = var.automation ? 1 : 0
 
   hosts                = var.hosts
@@ -307,7 +307,7 @@ module "kestra" {
 }
 
 module "semaphore" {
-  source = "github.com/conn3xorg/circuit-semaphore?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-semaphore?ref=v0.1.2"
   count  = var.automation ? 1 : 0
 
   hosts                = var.hosts
@@ -344,7 +344,7 @@ module "renovate" {
 # Traefik, and its bundled Prometheus stays off: it would take the ports of
 # the stack's own exporters and duplicate Prometheus.
 module "gitlab" {
-  source = "github.com/conn3xorg/circuit-gitlab?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-gitlab?ref=v0.2.0"
   count  = var.code ? 1 : 0
 
   hosts                = var.hosts
@@ -364,7 +364,7 @@ module "gitlab" {
 }
 
 module "gitlab_runner" {
-  source = "github.com/conn3xorg/circuit-gitlab-runner?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-gitlab-runner?ref=v0.1.3"
   count  = var.code && var.gitlab_runner ? 1 : 0
 
   hosts                = var.hosts
@@ -380,7 +380,7 @@ module "gitlab_runner" {
 
 # Databases. authentik keeps its data in the same PostgreSQL.
 module "mariadb" {
-  source = "github.com/conn3xorg/circuit-mariadb?ref=v0.3.0"
+  source = "github.com/conn3xorg/circuit-mariadb?ref=v0.5.2"
   count  = var.databases ? 1 : 0
 
   hosts                = var.hosts
@@ -413,7 +413,7 @@ module "postgres" {
 }
 
 module "influxdb" {
-  source = "github.com/conn3xorg/circuit-influxdb?ref=v0.1.0"
+  source = "github.com/conn3xorg/circuit-influxdb?ref=v0.2.1"
   count  = var.databases ? 1 : 0
 
   hosts                = var.hosts
@@ -449,7 +449,7 @@ module "authentik" {
 }
 
 module "suricata" {
-  source = "github.com/conn3xorg/circuit-suricata?ref=v0.2.0"
+  source = "github.com/conn3xorg/circuit-suricata?ref=v0.3.2"
   count  = var.security ? 1 : 0
 
   hosts                = var.hosts
@@ -464,7 +464,7 @@ module "suricata" {
 # its metrics, and wants 8 GiB besides. So the server gets a host of its own,
 # and the homelab server reports to it as an agent.
 module "wazuh" {
-  source = "github.com/conn3xorg/circuit-wazuh?ref=v0.2.0"
+  source = "github.com/conn3xorg/circuit-wazuh?ref=v0.3.3"
   count  = var.security && var.wazuh_server != null ? 1 : 0
 
   server               = var.wazuh_server
@@ -482,7 +482,7 @@ module "wazuh" {
 
 # Containers in the browser.
 module "portainer" {
-  source = "github.com/conn3xorg/circuit-portainer?ref=v0.1.1"
+  source = "github.com/conn3xorg/circuit-portainer?ref=v0.1.3"
   count  = var.containers_ui ? 1 : 0
 
   hosts                = var.hosts
