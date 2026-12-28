@@ -16,7 +16,7 @@ module "traefik" {
 }
 
 module "bind" {
-  source = "github.com/conn3xorg/circuit-bind?ref=v0.1.2"
+  source = "github.com/conn3xorg/circuit-bind?ref=v0.2.3"
 }
 
 module "homepage" {
